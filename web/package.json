@@ -1,0 +1,10 @@
+{
+  "name": "turnito-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Frontend de Turnito: sitio estático que se publica en Vercel",
+  "scripts": {
+    "build": "node build.js"
+  },
+  "license": "MIT"
+}

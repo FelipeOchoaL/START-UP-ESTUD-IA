@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turnito · Fila virtual</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <span class="icono">🎟️</span>
+    <div>
+      <h1>Turnito</h1>
+      <p class="eslogan">Pide tu turno desde el celular. Sin app, sin registro y sin hacer fila de pie.</p>
+    </div>
+  </header>
+
+  <!-- Estado de la arquitectura: muestra en vivo si cada pieza responde -->
+  <section class="arquitectura" aria-label="Estado de la arquitectura">
+    <div class="pieza" id="pieza-web"><span class="luz ok"></span><strong>Frontend</strong><small>Vercel</small></div>
+    <span class="flecha">→</span>
+    <div class="pieza" id="pieza-api"><span class="luz"></span><strong>API</strong><small>Render</small></div>
+    <span class="flecha">→</span>
+    <div class="pieza" id="pieza-db"><span class="luz"></span><strong>Base de datos</strong><small>Supabase</small></div>
+  </section>
+  <p id="diagnostico" class="diagnostico" hidden></p>
+
+  <main class="contenido">
+    <section class="tarjeta">
+      <h2>Pide tu turno</h2>
+
+      <div id="mi-turno" class="mi-turno" hidden>
+        <span>Tu turno de hoy</span>
+        <strong id="mi-numero">#–</strong>
+        <small id="mi-detalle"></small>
+      </div>
+
+      <form id="formulario" novalidate>
+        <label>Tu nombre *
+          <input name="nombre" autocomplete="name" minlength="2" maxlength="60" required>
+        </label>
+        <label>Trámite *
+          <select name="tramite" required>
+            <option value="">Elige una opción</option>
+            <option>Corte</option>
+            <option>Barba</option>
+            <option>Corte + barba</option>
+          </select>
+        </label>
+        <label>Celular *
+          <input name="celular" type="tel" inputmode="numeric" autocomplete="tel" placeholder="3001234567" maxlength="13" required>
+        </label>
+        <button type="submit">Pedir turno</button>
+      </form>
+      <p id="mensaje" class="mensaje" role="status"></p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>Fila de hoy</h2>
+      <ul id="lista" class="lista"></ul>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span>Turnito · Estud-IA</span>
+    <span id="versiones">frontend local · API ?</span>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
