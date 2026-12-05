@@ -1,0 +1,11 @@
+{
+  "name": "estud-ia-turnito",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "extract:data": "node scripts/extract-documentation.mjs"
+  },
+  "dependencies": {
+    "xlsx": "^0.18.5"
+  }
+}
