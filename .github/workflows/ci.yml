@@ -1,0 +1,47 @@
+# Pruebas y despliegue automático
+#   1. En cada push y pull request a main, GitHub corre las pruebas de la API.
+#   2. Solo en push a main y SOLO si las pruebas pasan, avisa a Render que despliegue.
+# Vercel despliega el frontend por su cuenta en cada push.
+
+name: Pruebas y despliegue
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    name: Pruebas de la API
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v6
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+
+      - name: Instalar las librerías
+        run: npm ci
+
+      - name: Correr las pruebas
+        run: npm test
+
+  desplegar:
+    name: Desplegar en Render
+    needs: pruebas
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Avisar a Render que despliegue
+        run: curl --fail --silent --show-error -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
